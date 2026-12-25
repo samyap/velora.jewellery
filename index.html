@@ -51,7 +51,7 @@ header.solid{background:rgba(250,249,246,.96);backdrop-filter:blur(10px);border-
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#2b2520}
 .hero .bg{position:absolute;inset:0;background:url(img/hero.webp) center/cover no-repeat,linear-gradient(135deg,#3a312a,#1c1917);transform:scale(1.08);animation:breathe 22s var(--ease) infinite alternate}
 @keyframes breathe{to{transform:scale(1.0) translate(-1%,-1%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,25,23,.35) 0%,rgba(28,25,23,0) 30%,rgba(28,25,23,0) 55%,rgba(28,25,23,.55) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,25,23,.42) 0%,rgba(28,25,23,.12) 45%,rgba(28,25,23,0) 65%),linear-gradient(180deg,rgba(28,25,23,.38) 0%,rgba(28,25,23,0) 26%,rgba(28,25,23,0) 55%,rgba(28,25,23,.45) 100%)}
 .hero-c{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);z-index:2;color:#fff}
 .hero-c .lbl{opacity:.85;margin-bottom:18px}
 .hero h1{font-size:clamp(52px,8.4vw,124px);font-weight:300;max-width:12ch}
@@ -418,7 +418,7 @@ const P=[
  {id:'p2',cat:'rings',name:'Aria Eternity Band',zh:'Aria 永恒钻戒',spec:'18K · 1.00 ct total',price:4280,metals:['w','y','r']},
  {id:'p3',cat:'necklaces',name:'Lune Pendant',zh:'Lune 月光吊坠',spec:'18K · 0.25 ct diamond',price:2650,metals:['y','w','r']},
  {id:'p4',cat:'gold',name:'Heritage Bangle',zh:'传承金手镯',spec:'916 Gold · 22.5 g',price:10950,metals:['y']},
- {id:'p5',cat:'earrings',name:'Petal Studs',zh:'花瓣钻石耳钉',spec:'18K · 0.40 ct pair',price:3150,metals:['w','y','r']},
+ {id:'p5',cat:'earrings',name:'Petal Studs',zh:'花瓣钻石耳钉',spec:'18K · pavé diamonds',price:3150,metals:['w','y','r']},
  {id:'p6',cat:'earrings',name:'Infinity Tennis Bracelet',zh:'Infinity 钻石手链',spec:'18K · 3.00 ct total',price:12800,metals:['w','y']}
 ];
 const MN={y:'Yellow Gold',w:'White Gold',r:'Rose Gold'};

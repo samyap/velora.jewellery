@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA Fine Jewellery · Crafted for Forever (Sample)</title>
+<meta name="description" content="Sample fine jewellery website by Midzone Lifestyle: diamond rings, 916 gold, necklaces and bespoke pieces in Kuala Lumpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FAF9F6;--cream:#F5F2EB;--mist:#EFECE6;--white:#fff;--ink:#1C1917;--ink2:#57534e;--line:rgba(28,25,23,.08);--line2:rgba(28,25,23,.16);--gold:#B59449;--gold2:#C5A059;--ease:cubic-bezier(.22,1,.36,1);--serif:"Cormorant Garamond","Noto Serif SC",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.lbl{font:400 11px/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:300}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(34px,4.4vw,56px)}
+.muted{color:var(--ink2)}
+
+/* ticker */
+.tick{background:var(--ink);color:#e7e2d6;text-align:center;padding:8px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tick b{color:var(--gold2);font-weight:500}
+.tick i{font-style:normal;opacity:.55}
+
+/* nav */
+header{position:fixed;top:33px;left:0;right:0;z-index:50;transition:background .5s var(--ease),border-color .5s var(--ease),top .5s var(--ease),color .5s var(--ease);border-bottom:1px solid transparent;color:#fff}
+header.solid{background:rgba(250,249,246,.96);backdrop-filter:blur(10px);border-color:var(--line);top:0;color:var(--ink)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.nav-l{display:flex;gap:28px}
+.nav-l a,.nav-r button{font-size:11px;letter-spacing:.15em;text-transform:uppercase;position:relative}
+.nav-l a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav-l a:hover::after{transform:scaleX(1);transform-origin:left}
+.mark{font:400 26px/1 var(--serif);letter-spacing:.32em;padding-left:.32em;text-align:center}
+.mark small{display:block;font:400 8.5px/1 var(--sans);letter-spacing:.42em;margin-top:6px;opacity:.75}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.nav-r svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.2}
+.ico{position:relative;display:grid;place-items:center;width:30px;height:30px}
+.ico .n{position:absolute;top:-2px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--gold);color:#fff;font-size:9px;line-height:16px;text-align:center;letter-spacing:0;display:none}
+.ico .n.on{display:block}
+.lang{display:flex;gap:2px;margin-right:6px}
+.lang button{font-size:10.5px;letter-spacing:.1em;padding:4px 6px;opacity:.55;transition:opacity .3s}
+.lang button[aria-pressed=true]{opacity:1;border-bottom:1px solid currentColor}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#2b2520}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.webp) center/cover no-repeat,linear-gradient(135deg,#3a312a,#1c1917);transform:scale(1.08);animation:breathe 22s var(--ease) infinite alternate}
+@keyframes breathe{to{transform:scale(1.0) translate(-1%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,25,23,.35) 0%,rgba(28,25,23,0) 30%,rgba(28,25,23,0) 55%,rgba(28,25,23,.55) 100%)}
+.hero-c{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);z-index:2;color:#fff}
+.hero-c .lbl{opacity:.85;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,8.4vw,124px);font-weight:300;max-width:12ch}
+.hero h1 em{font-style:italic}
+.hero .row{display:flex;gap:36px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.sample-pin{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(56px,10vh,110px);z-index:2;color:#fff;opacity:.7;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:17px 34px;background:var(--ink);color:var(--ivory);font:400 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:0;overflow:hidden;isolation:isolate;transition:letter-spacing .5s var(--ease),color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#a8873e,var(--gold) 40%,#d4b673 60%,var(--gold));transform:translateX(-101%);transition:transform .55s var(--ease)}
+.btn:hover{letter-spacing:.14em}
+.btn:hover::before{transform:translateX(0)}
+.btn.light{background:var(--ivory);color:var(--ink)}
+.btn.light:hover{color:#fff}
+.ghost{position:relative;font:400 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding-bottom:6px}
+.ghost::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .45s var(--ease)}
+.ghost:hover::after{animation:redraw .9s var(--ease)}
+@keyframes redraw{0%{transform:scaleX(1);transform-origin:right}45%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+
+/* sections */
+section{padding:clamp(88px,11vw,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,5vw,64px);flex-wrap:wrap}
+.head .lbl{color:var(--gold);margin-bottom:16px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+.cat{display:block}
+.cat .ph{aspect-ratio:4/5}
+.cat h3{font-size:26px;margin-top:18px}
+.cat p{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+
+.ph{position:relative;overflow:hidden;background:var(--mist)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease),filter .35s var(--ease),transform 1.4s var(--ease)}
+.ph>img.err{visibility:hidden}
+.ph::after{content:"SAMPLE";position:absolute;top:12px;left:12px;font:500 8.5px/1 var(--sans);letter-spacing:.25em;color:rgba(28,25,23,.45);background:rgba(250,249,246,.75);padding:5px 7px;z-index:3;pointer-events:none}
+.cat:hover .ph>img{transform:scale(1.04)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv .ph>img,.rv.ph>img{transform:scale(1.06)}
+.rv.in .ph>img,.rv.in.ph>img{transform:scale(1);transition:opacity .45s var(--ease),filter .35s var(--ease),transform 1.6s var(--ease)}
+
+/* filters + grid */
+.filters{display:flex;gap:26px;flex-wrap:wrap}
+.filters button{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);padding-bottom:5px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4.4vw,64px) clamp(20px,3vw,48px)}
+.card .ph{aspect-ratio:4/5;background:#fff;border:1px solid var(--line)}
+.card .hand{opacity:0}
+.card .ph:hover .hand:not(.err){opacity:1}
+.card .ph:hover .studio{opacity:0}
+.card .ph:hover .hand.err~.studio{opacity:1}
+.qa{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(250,249,246,.96);border-top:1px solid var(--line);padding:15px;text-align:center;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;transform:translateY(101%);transition:transform .5s var(--ease),background .3s}
+.qa:hover{background:var(--ink);color:var(--ivory)}
+.card .ph:hover .qa,.qa:focus-visible{transform:none}
+.heart{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;display:grid;place-items:center}
+.heart svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.2;transition:fill .3s,stroke .3s}
+.heart[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.card .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:20px}
+.card h3{font-size:23px;line-height:1.2}
+.card .spec{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
+.card .price{font-size:14px;white-space:nowrap;margin-top:4px}
+.sw{display:flex;gap:9px;margin-top:14px;align-items:center}
+.sw button{width:15px;height:15px;border-radius:50%;outline:1px solid transparent;outline-offset:3px;transition:outline-color .3s}
+.sw button[aria-pressed=true]{outline-color:var(--ink)}
+.sw .y{background:linear-gradient(135deg,#f1d98f,#c9a24a)}
+.sw .w{background:linear-gradient(135deg,#f4f4f2,#c6c6c2)}
+.sw .r{background:linear-gradient(135deg,#f3c9b5,#c98a72)}
+.sw span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-left:4px}
+.m-white img{filter:grayscale(1) brightness(1.06) contrast(1.03)}
+.m-rose img{filter:sepia(.28) saturate(1.25) hue-rotate(-14deg) brightness(1.01)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:40px 0}
+
+/* craft split */
+.craft{background:var(--cream)}
+.split{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:center}
+.split .ph{aspect-ratio:5/4}
+.split .lbl{color:var(--gold);margin-bottom:18px}
+.split p{margin:22px 0 34px;color:var(--ink2);max-width:42ch}
+.facts{display:grid;gap:0;border-top:1px solid var(--line2);margin-bottom:38px}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line2)}
+.facts b{font:400 30px/1 var(--serif)}
+.facts span{font-size:13.5px;color:var(--ink2);align-self:center}
+
+/* bespoke */
+.besp{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.besp .ph{aspect-ratio:4/5}
+.steps{list-style:none;margin:30px 0 38px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font:400 13px/1.9 var(--serif);color:var(--gold)}
+.steps b{font-weight:400;display:block}
+.steps span{font-size:13.5px;color:var(--ink2)}
+
+/* viewing */
+.view{background:var(--ink);color:var(--ivory)}
+.view .lbl{color:var(--gold2)}
+.view h2{margin:16px 0 18px}
+.view p{color:#cfc8bb;max-width:44ch}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.f{display:grid;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#a8a092}
+.f input,.f select,.f textarea{font:300 15px var(--sans);color:var(--ivory);background:transparent;border:0;border-bottom:1px solid rgba(250,249,246,.25);padding:8px 0 10px;border-radius:0;outline:none;transition:border-color .4s}
+.f select option{color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold2)}
+.view .note{font-size:12px;color:#8f887c;margin-top:2px}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.trust div{padding:34px 20px;text-align:center;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1;margin:0 auto 14px}
+.trust b{display:block;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.trust span{font-size:12.5px;color:var(--ink2)}
+footer{padding:64px 0 120px;font-size:13px;color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:48px}
+.fgrid h4{font:400 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.fgrid a{display:block;padding:3px 0}
+.fgrid a:hover{color:var(--ink)}
+.disc{border-top:1px solid var(--line);padding-top:22px;font-size:11.5px;line-height:1.7}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(28,25,23,.35);z-index:80;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--ivory);z-index:90;transform:translateX(102%);transition:transform .6s var(--ease);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:28px}
+.x{font-size:22px;line-height:1;padding:6px}
+.db{padding:26px 28px;overflow:auto;flex:1}
+.df{padding:22px 28px;border-top:1px solid var(--line)}
+.tabs{display:flex;gap:22px;margin-bottom:24px}
+.tabs button{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);padding-bottom:5px;border-bottom:1px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.tones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.tone{text-align:center}
+.tone i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:10px;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12),inset 0 8px 14px rgba(255,255,255,.6)}
+.tone b{font-weight:400;font-size:13px;display:block}
+.tone span{font-size:11.5px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+tr.hit td{background:var(--mist)}
+.sizer{display:grid;place-items:center;height:210px;border:1px solid var(--line);background:#fff;margin:14px 0}
+.ringc{border-radius:50%;border:2px solid var(--gold);transition:width .3s var(--ease),height .3s var(--ease)}
+.rng{width:100%;accent-color:var(--gold)}
+.small{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.cal{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.card-ref{height:54px;border:1px dashed var(--ink2);border-radius:4px;margin:10px 0;display:grid;place-items:center;font-size:11px;color:var(--ink2)}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .ph{aspect-ratio:1}
+.line .ph::after{display:none}
+.line b{font-weight:400;display:block;font-family:var(--serif);font-size:19px;line-height:1.2}
+.line span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.rm{font-size:11px;color:var(--ink2);text-decoration:underline}
+.tot{display:flex;justify-content:space-between;margin-bottom:16px;font-size:14px}
+.df .btn{width:100%;justify-content:center}
+.search{position:fixed;inset:0 0 auto;z-index:95;background:var(--ivory);border-bottom:1px solid var(--line);transform:translateY(-102%);transition:transform .55s var(--ease)}
+.search.on{transform:none}
+.search .wrap{display:flex;align-items:center;gap:16px;height:96px}
+.search input{flex:1;font:300 clamp(24px,3vw,36px) var(--serif);border:0;background:none;outline:none;color:var(--ink)}
+
+/* whatsapp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;height:54px;border-radius:27px;background:var(--ink);color:var(--ivory);padding:0 15px;gap:0;overflow:hidden;max-width:54px;transition:max-width .55s var(--ease),gap .55s var(--ease),background .4s;box-shadow:0 10px 30px -10px rgba(28,25,23,.5)}
+.wa svg{width:24px;height:24px;flex:none;fill:currentColor}
+.wa span{white-space:nowrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .4s}
+.wa:hover{max-width:330px;gap:12px;background:var(--gold)}
+.wa:hover span{opacity:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:99;background:var(--ink);color:var(--ivory);padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;transition:all .5s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+ .nav-l{display:none}.burger{display:grid}
+ .nav{grid-template-columns:auto 1fr auto}.mark{text-align:left;padding-left:0;font-size:21px}
+ .cats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}
+ .split,.besp,.vgrid{grid-template-columns:1fr}
+ .trust{grid-template-columns:1fr 1fr}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .lang{display:none}
+ .mnav{display:block}
+}
+@media (max-width:560px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.tick i{display:none}.card .qa{transform:none;position:relative;border:0;border-top:1px solid var(--line)}}
+.mnav{display:none;position:fixed;inset:0;z-index:96;background:var(--ivory);padding:100px 32px;transform:translateX(-102%);transition:transform .55s var(--ease)}
+.mnav.on{transform:none}
+.mnav a{display:block;font:300 38px/1.6 var(--serif)}
+.mnav .lang{display:flex;margin-top:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="tick"><span data-t="tk1">Today's 916 Gold Rate</span> <b>RM 485.00/g</b> · <span data-t="tk2">999 Gold</span> <b>RM 528.00/g</b> <i>· <span data-t="tk3">Sample display, not a live rate</span></i></div>
+
+<header id="hdr">
+ <div class="wrap nav">
+  <nav class="nav-l" aria-label="Main">
+   <a href="#collection" data-cat="rings" data-t="n1">Rings</a>
+   <a href="#collection" data-cat="necklaces" data-t="n2">Necklaces</a>
+   <a href="#collection" data-cat="gold" data-t="n3">Gold</a>
+   <a href="#bespoke" data-t="n4">Bespoke</a>
+  </nav>
+  <button class="ico burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <a href="#top" class="mark" aria-label="VELORA home">VELORA<small data-t="sub">FINE JEWELLERY</small></a>
+  <div class="nav-r">
+   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="zh" aria-pressed="false">中文</button><button data-l="ms" aria-pressed="false">BM</button></div>
+   <button class="ico" id="openSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+   <button class="ico" id="openWish" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span class="n" id="wishN">0</span></button>
+   <button class="ico" id="openBag" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n" id="bagN">0</span></button>
+  </div>
+ </div>
+</header>
+
+<div class="mnav" id="mnav">
+ <a href="#collection" data-cat="rings" data-t="n1">Rings</a><a href="#collection" data-cat="necklaces" data-t="n2">Necklaces</a><a href="#collection" data-cat="gold" data-t="n3">Gold</a><a href="#bespoke" data-t="n4">Bespoke</a><a href="#viewing" data-t="n5">Private Viewing</a>
+ <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="zh" aria-pressed="false">中文</button><button data-l="ms" aria-pressed="false">BM</button></div>
+</div>
+
+<div class="search" id="search"><div class="wrap"><svg viewBox="0 0 24 24" style="width:22px;stroke:var(--ink);fill:none;stroke-width:1.2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search rings, gold, diamonds…" data-tp="sp" aria-label="Search"><button class="x" id="closeSearch" aria-label="Close">×</button></div></div>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="bg" role="img" aria-label="Diamond solitaire ring in soft sunlight on linen"></div>
+ <div class="wrap hero-c">
+  <p class="lbl" data-t="h0">Kuala Lumpur · Since 1998 (Sample)</p>
+  <h1 data-t="h1">Crafted for <em>Forever.</em></h1>
+  <div class="row"><a href="#collection" class="ghost" data-t="h2">Explore the Collection</a></div>
+ </div>
+ <div class="sample-pin" data-t="hs">Sample website</div>
+</section>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl" data-t="c0">Shop by Category</p><h2 data-t="c1">Pieces to keep, <em class="serif">and pass on.</em></h2></div><a href="#collection" class="ghost" data-t="c2">View All Pieces</a></div>
+  <div class="cats">
+   <a class="cat rv" href="#collection" data-cat="rings"><div class="ph"><img src="img/cat-rings.webp" alt="Diamond rings on a travertine tray" loading="lazy"></div><h3 data-t="k1">Rings</h3><p data-t="k1s">Solitaires · Bands</p></a>
+   <a class="cat rv" href="#collection" data-cat="necklaces"><div class="ph"><img src="img/cat-necklaces.webp" alt="Fine gold pendant necklace on skin" loading="lazy"></div><h3 data-t="k2">Necklaces</h3><p data-t="k2s">Pendants · Chains</p></a>
+   <a class="cat rv" href="#collection" data-cat="gold"><div class="ph"><img src="img/cat-gold.webp" alt="916 gold bangles stacked" loading="lazy"></div><h3 data-t="k3">916 Gold</h3><p data-t="k3s">Bangles · Heritage</p></a>
+   <a class="cat rv" href="#collection" data-cat="earrings"><div class="ph"><img src="img/cat-earrings.webp" alt="Diamond stud earrings on linen" loading="lazy"></div><h3 data-t="k4">Earrings &amp; Bracelets</h3><p data-t="k4s">Studs · Tennis</p></a>
+  </div>
+ </div>
+</section>
+
+<section id="collection" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl" data-t="g0">The Collection</p><h2 data-t="g1">The Signature Edit</h2></div>
+   <div class="filters" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true" data-t="f0">All</button><button data-f="rings" aria-pressed="false" data-t="n1">Rings</button><button data-f="necklaces" aria-pressed="false" data-t="n2">Necklaces</button><button data-f="gold" aria-pressed="false" data-t="n3">Gold</button><button data-f="earrings" aria-pressed="false" data-t="f4">Earrings &amp; Bracelets</button>
+   </div></div>
+  <div class="grid" id="grid"></div>
+  <p class="small" style="margin-top:48px;text-align:center"><button class="ghost" id="openSize" data-t="g2">Ring Size &amp; Metal Guide</button></p>
+ </div>
+</section>
+
+<section class="craft" id="craft">
+ <div class="wrap split">
+  <div class="ph rv"><img src="img/craft.webp" alt="Goldsmith setting a diamond under a loupe" loading="lazy"></div>
+  <div class="rv">
+   <p class="lbl" data-t="s0">The Atelier</p>
+   <h2 data-t="s1">Set by hand, <em class="serif">one stone at a time.</em></h2>
+   <p data-t="s2">Every piece is finished in our Kuala Lumpur workshop by goldsmiths who have spent decades at the bench. Nothing leaves without a final inspection under the loupe.</p>
+   <div class="facts">
+    <div><b>916</b><span data-t="s3">Hallmarked gold purity, 91.6% pure</span></div>
+    <div><b>GIA</b><span data-t="s4">Certified natural diamonds above 0.30 ct</span></div>
+    <div><b>∞</b><span data-t="s5">Complimentary lifetime cleaning &amp; resizing</span></div>
+   </div>
+   <a href="#viewing" class="btn"><span data-t="s6">Book a Private Viewing</span> <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+</section>
+
+<section id="bespoke">
+ <div class="wrap besp">
+  <div class="rv"><p class="lbl" style="color:var(--gold);margin-bottom:18px" data-t="b0">Bespoke</p>
+   <h2 data-t="b1">A ring that exists <em class="serif">only for you.</em></h2>
+   <ol class="steps">
+    <li><div><b data-t="b2">Consultation</b><span data-t="b3">Share your story and ideas at our atelier or over WhatsApp.</span></div></li>
+    <li><div><b data-t="b4">Design &amp; stone selection</b><span data-t="b5">Hand sketches, a 3D render, and a curated choice of certified diamonds.</span></div></li>
+    <li><div><b data-t="b6">Crafting</b><span data-t="b7">Cast, set and polished by hand in 4 to 6 weeks.</span></div></li>
+    <li><div><b data-t="b8">Presentation</b><span data-t="b9">Collected in our private salon, with engraving and certificate.</span></div></li>
+   </ol>
+   <a href="#viewing" class="ghost" data-t="b10">Discover Bespoke</a>
+  </div>
+  <div class="ph rv"><img src="img/bespoke.webp" alt="Hand sketch of an engagement ring beside loose diamonds" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="view" id="viewing">
+ <div class="wrap vgrid">
+  <div class="rv"><p class="lbl" data-t="v0">Private Viewing</p><h2 data-t="v1">Visit the salon, <em class="serif">at your pace.</em></h2><p data-t="v2">Book a 45-minute private appointment. We'll prepare the pieces you love, help you find your size, and walk you through every certificate.</p></div>
+  <form id="vform" class="rv">
+   <div class="f"><label for="vn" data-t="v3">Name</label><input id="vn" required autocomplete="name"></div>
+   <div class="f"><label for="vp" data-t="v4">Phone</label><input id="vp" type="tel" required autocomplete="tel"></div>
+   <div class="f"><label for="vd" data-t="v5">Preferred date</label><input id="vd" type="date" required></div>
+   <div class="f"><label for="vt" data-t="v6">Interested in</label><select id="vt"><option data-t="o1">Engagement ring</option><option data-t="o2">Wedding bands</option><option data-t="o3">916 gold</option><option data-t="o4">Bespoke design</option><option data-t="o5">Just browsing</option></select></div>
+   <div class="f full"><label for="vm" data-t="v7">Notes (optional)</label><input id="vm" placeholder="Budget, ring size, style…" data-tp="vmp"></div>
+   <div class="f full"><button class="btn light" type="submit"><span data-t="v8">Request Appointment via WhatsApp</span> <span aria-hidden="true">→</span></button><span class="note" data-t="v9">Opens WhatsApp with your details. Nothing is stored on this sample site.</span></div>
+  </form>
+ </div>
+</section>
+
+<div class="wrap" style="padding-top:clamp(64px,8vw,100px)">
+ <div class="trust">
+  <div><svg viewBox="0 0 32 32"><path d="M4 10h16v12H4zM20 14h5l3 4v4h-8"/><circle cx="9" cy="23.5" r="2"/><circle cx="24" cy="23.5" r="2"/></svg><b data-t="t1">Insured Delivery</b><span data-t="t1s">Fully insured, signature required</span></div>
+  <div><svg viewBox="0 0 32 32"><path d="M10 5h12l5 7-11 15L5 12z"/><path d="M5 12h22M13 5l3 7 3-7M16 12v15"/></svg><b data-t="t2">GIA / IGI Certified</b><span data-t="t2s">Every diamond graded</span></div>
+  <div><svg viewBox="0 0 32 32"><path d="M6 24l14-14 3 3L9 27H6z"/><path d="M18 12l3 3M22 6l4 4"/></svg><b data-t="t3">Complimentary Engraving</b><span data-t="t3s">Up to 20 characters</span></div>
+  <div><svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 0 0-10.4 18L4 28l6.2-1.6A12 12 0 1 0 16 4z"/></svg><b data-t="t4">Private Consultation</b><span data-t="t4s">Via WhatsApp, 7 days</span></div>
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><div class="mark" style="text-align:left;padding-left:0;color:var(--ink)">VELORA<small>FINE JEWELLERY</small></div><p style="margin-top:18px;max-width:34ch" data-t="ft1">Sample salon address: Level 2, Jalan Ampang, Kuala Lumpur. Tue to Sun, 11am to 8pm.</p></div>
+   <div><h4 data-t="ft2">Shop</h4><a href="#collection" data-t="n1">Rings</a><a href="#collection" data-t="n2">Necklaces</a><a href="#collection" data-t="n3">Gold</a><a href="#bespoke" data-t="n4">Bespoke</a></div>
+   <div><h4 data-t="ft3">Care</h4><a href="#" class="js-size" data-t="ft4">Ring Size Guide</a><a href="#craft" data-t="ft5">Lifetime Care</a><a href="#viewing" data-t="n5">Private Viewing</a></div>
+   <div><h4 data-t="ft6">Contact</h4><a href="https://wa.me/601137500551" target="_blank" rel="noopener">WhatsApp 011-3750 0551</a></div>
+  </div>
+  <p class="disc" data-t="ft7">This is a sample website designed by Midzone Lifestyle. VELORA is a fictional brand. Products, prices, gold rates, certificates and the address are for demonstration only and are not real offers. Website design by <a href="https://midzone.lifestyle" style="text-decoration:underline">Midzone Lifestyle</a>.</p>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/601137500551?text=Hi%20VELORA%2C%20I%27d%20like%20a%20private%20consultation." target="_blank" rel="noopener" aria-label="WhatsApp private consultation"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg><span data-t="wa">Private Consultation</span></a>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="sizeD" aria-label="Ring size and metal guide">
+ <div class="dh"><h3 data-t="z0">Size &amp; Metal Guide</h3><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db">
+  <div class="tabs" role="group"><button data-tab="metal" aria-pressed="true" data-t="z1">Metal Tones</button><button data-tab="size" aria-pressed="false" data-t="z2">Ring Size</button></div>
+  <div data-pane="metal">
+   <div class="tones">
+    <div class="tone"><i style="background:radial-gradient(circle at 35% 30%,#fbecb8,#d9b45e 55%,#a7802f)"></i><b data-t="z3">Yellow Gold</b><span>18K · 916</span></div>
+    <div class="tone"><i style="background:radial-gradient(circle at 35% 30%,#ffffff,#d9d9d5 55%,#9c9c97)"></i><b data-t="z4">White Gold</b><span data-t="z4s">18K · rhodium</span></div>
+    <div class="tone"><i style="background:radial-gradient(circle at 35% 30%,#fbe0d2,#d9a088 55%,#a9664d)"></i><b data-t="z5">Rose Gold</b><span>18K</span></div>
+   </div>
+   <p class="small" style="margin-top:18px" data-t="z6">18K gold is 75% pure and ideal for diamond settings. 916 gold is 91.6% pure, warmer in tone, and traditional for bangles and heritage pieces. White gold is plated with rhodium for a bright finish; we re-plate it free for life.</p>
+  </div>
+  <div data-pane="size" hidden>
+   <p class="small" data-t="z7">Place a ring you own on the screen and slide until the gold circle matches its inner edge.</p>
+   <div class="sizer"><div class="ringc" id="ringc"></div></div>
+   <input type="range" class="rng" id="szr" min="0" max="12" value="6" aria-label="Ring size">
+   <p style="text-align:center;margin-top:8px"><span class="lbl" data-t="z8">Your size</span> <b class="serif" style="font-size:26px;font-weight:400" id="szout">US 7 · N½</b></p>
+   <table><thead><tr><th>US</th><th>UK / MY</th><th data-t="z9">Diameter</th><th data-t="z10">Circumference</th></tr></thead><tbody id="sztb"></tbody></table>
+   <div class="cal"><p class="small" data-t="z11">For accuracy, first match the box below to a bank card's width.</p><div class="card-ref" id="cref" data-t="z12">Bank card width</div><input type="range" class="rng" id="calr" min="200" max="420" value="324" aria-label="Calibrate"></div>
+  </div>
+ </div>
+ <div class="df"><a href="#viewing" class="btn" data-close><span data-t="z13">Get Sized at the Salon</span> <span aria-hidden="true">→</span></a></div>
+</aside>
+
+<aside class="drawer" id="bagD" aria-label="Shopping bag">
+ <div class="dh"><h3 id="bagTitle" data-t="d0">Your Bag</h3><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db" id="bagBody"></div>
+ <div class="df" id="bagFoot"><div class="tot"><span data-t="d1">Subtotal</span><b id="bagTot">RM 0</b></div><a class="btn" id="checkout" href="#" target="_blank" rel="noopener"><span data-t="d2">Checkout via WhatsApp</span> <span aria-hidden="true">→</span></a></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+ {id:'p1',cat:'rings',name:'Solène Solitaire',zh:'Solène 单钻戒指',spec:'18K · 0.50 ct · VS1 · GIA',price:8900,metals:['y','w','r']},
+ {id:'p2',cat:'rings',name:'Aria Eternity Band',zh:'Aria 永恒钻戒',spec:'18K · 1.00 ct total',price:4280,metals:['w','y','r']},
+ {id:'p3',cat:'necklaces',name:'Lune Pendant',zh:'Lune 月光吊坠',spec:'18K · 0.25 ct diamond',price:2650,metals:['y','w','r']},
+ {id:'p4',cat:'gold',name:'Heritage Bangle',zh:'传承金手镯',spec:'916 Gold · 22.5 g',price:10950,metals:['y']},
+ {id:'p5',cat:'earrings',name:'Petal Studs',zh:'花瓣钻石耳钉',spec:'18K · 0.40 ct pair',price:3150,metals:['w','y','r']},
+ {id:'p6',cat:'earrings',name:'Infinity Tennis Bracelet',zh:'Infinity 钻石手链',spec:'18K · 3.00 ct total',price:12800,metals:['w','y']}
+];
+const MN={y:'Yellow Gold',w:'White Gold',r:'Rose Gold'};
+const T={en:{},zh:{
+ tk1:'今日 916 金价',tk2:'999 金',tk3:'示范显示，非实时金价',n1:'戒指',n2:'项链',n3:'黄金',n4:'定制',n5:'私人预约',sub:'精致珠宝',
+ h0:'吉隆坡 · 始于 1998（示范）',h1:'为<em>永恒</em>而作。',h2:'探索系列',hs:'示范网站',
+ c0:'按类别选购',c1:'值得珍藏，<em class="serif">也值得传承。</em>',c2:'查看全部',k1:'戒指',k1s:'单钻 · 对戒',k2:'项链',k2s:'吊坠 · 链子',k3:'916 黄金',k3s:'手镯 · 传承',k4:'耳环与手链',k4s:'耳钉 · 网球链',
+ g0:'系列',g1:'招牌精选',f0:'全部',f4:'耳环与手链',g2:'戒围与金属指南',
+ s0:'工坊',s1:'纯手工镶嵌，<em class="serif">一次一颗。</em>',s2:'每件作品都在我们吉隆坡的工坊由资深金匠完成。每一件出厂前都要在放大镜下做最后检查。',s3:'标记纯度 916 黄金，纯度 91.6%',s4:'0.30 克拉以上天然钻石附 GIA 证书',s5:'终身免费清洗与改圈',s6:'预约私人鉴赏',
+ b0:'定制',b1:'一枚只属于<em class="serif">你的戒指。</em>',b2:'咨询',b3:'在工坊或通过 WhatsApp 分享你的故事和想法。',b4:'设计与选石',b5:'手绘草图、3D 效果图，以及精选的证书钻石。',b6:'制作',b7:'4 至 6 周内手工铸造、镶嵌与抛光。',b8:'交付',b9:'在私人沙龙领取，附刻字与证书。',b10:'了解定制服务',
+ v0:'私人预约',v1:'来沙龙，<em class="serif">慢慢挑。</em>',v2:'预约 45 分钟的私人时段。我们会备好你喜欢的款式，帮你量戒围，并逐一讲解证书。',v3:'姓名',v4:'电话',v5:'希望日期',v6:'感兴趣的',o1:'求婚戒指',o2:'结婚对戒',o3:'916 黄金',o4:'定制设计',o5:'随便看看',v7:'备注（可选）',v8:'通过 WhatsApp 预约',v9:'将打开 WhatsApp 并带上你的资料。本示范网站不保存任何资料。',
+ t1:'保价配送',t1s:'全额保价，需签收',t2:'GIA / IGI 证书',t2s:'每颗钻石均有分级',t3:'免费刻字',t3s:'最多 20 个字符',t4:'私人咨询',t4s:'WhatsApp，每天都在',
+ ft1:'示范沙龙地址：吉隆坡 Jalan Ampang 2 楼。周二至周日，上午 11 点至晚上 8 点。',ft2:'选购',ft3:'保养',ft4:'戒围指南',ft5:'终身保养',ft6:'联系',ft7:'本网站为 Midzone Lifestyle 设计的示范网站。VELORA 为虚构品牌，产品、价格、金价、证书与地址仅作展示，并非真实报价。网站设计：<a href="https://midzone.lifestyle" style="text-decoration:underline">Midzone Lifestyle</a>。',
+ wa:'私人咨询',z0:'戒围与金属指南',z1:'金属色调',z2:'戒围',z3:'黄金',z4:'白金',z4s:'18K · 镀铑',z5:'玫瑰金',z6:'18K 金纯度 75%，最适合镶钻。916 金纯度 91.6%，色泽更暖，是手镯与传统饰品的首选。白金表面镀铑，显得更亮，我们终身免费重镀。',z7:'把你现有的戒指放在屏幕上，拖动滑块直到金色圆圈与戒指内圈吻合。',z8:'你的尺寸',z9:'直径',z10:'周长',z11:'为了更准确，请先把下方框调到与银行卡同宽。',z12:'银行卡宽度',z13:'到沙龙量戒围',
+ d0:'购物袋',d1:'小计',d2:'通过 WhatsApp 结账',qa:'快速加入',empty:'购物袋是空的。',wempty:'心愿单是空的。',wt:'心愿单',added:'已加入购物袋',rm:'移除',nores:'没有找到相关作品。'
+},ms:{
+ tk1:'Harga Emas 916 Hari Ini',tk2:'Emas 999',tk3:'Paparan contoh, bukan harga langsung',n1:'Cincin',n2:'Rantai',n3:'Emas',n4:'Tempahan Khas',n5:'Tontonan Peribadi',sub:'BARANG KEMAS HALUS',
+ h0:'Kuala Lumpur · Sejak 1998 (Contoh)',h1:'Dibuat untuk <em>Selamanya.</em>',h2:'Terokai Koleksi',hs:'Laman contoh',
+ c0:'Beli Ikut Kategori',c1:'Untuk disimpan, <em class="serif">dan diwariskan.</em>',c2:'Lihat Semua',k1:'Cincin',k1s:'Solitaire · Band',k2:'Rantai',k2s:'Loket · Rantai',k3:'Emas 916',k3s:'Gelang · Warisan',k4:'Anting & Gelang Tangan',k4s:'Stud · Tennis',
+ g0:'Koleksi',g1:'Pilihan Istimewa',f0:'Semua',f4:'Anting & Gelang',g2:'Panduan Saiz Cincin & Logam',
+ s0:'Bengkel',s1:'Dipasang dengan tangan, <em class="serif">satu batu demi satu.</em>',s2:'Setiap karya disiapkan di bengkel kami di Kuala Lumpur oleh tukang emas berpengalaman berpuluh tahun. Tiada yang keluar tanpa pemeriksaan akhir di bawah kanta.',s3:'Ketulenan emas 916 bertanda, 91.6% tulen',s4:'Berlian asli bersijil GIA melebihi 0.30 ct',s5:'Pembersihan & ubah saiz percuma seumur hidup',s6:'Tempah Tontonan Peribadi',
+ b0:'Tempahan Khas',b1:'Cincin yang wujud <em class="serif">hanya untuk anda.</em>',b2:'Konsultasi',b3:'Kongsi kisah dan idea anda di bengkel atau melalui WhatsApp.',b4:'Reka bentuk & pilihan batu',b5:'Lakaran tangan, render 3D dan pilihan berlian bersijil.',b6:'Pembuatan',b7:'Dituang, dipasang dan digilap dengan tangan dalam 4 hingga 6 minggu.',b8:'Penyerahan',b9:'Diambil di salun peribadi, dengan ukiran dan sijil.',b10:'Ketahui Tempahan Khas',
+ v0:'Tontonan Peribadi',v1:'Lawati salun, <em class="serif">ikut rentak anda.</em>',v2:'Tempah sesi peribadi 45 minit. Kami sediakan karya pilihan anda, bantu cari saiz, dan terangkan setiap sijil.',v3:'Nama',v4:'Telefon',v5:'Tarikh pilihan',v6:'Berminat dengan',o1:'Cincin tunang',o2:'Cincin perkahwinan',o3:'Emas 916',o4:'Reka bentuk khas',o5:'Sekadar melihat',v7:'Nota (pilihan)',v8:'Mohon Temu Janji melalui WhatsApp',v9:'Membuka WhatsApp dengan butiran anda. Tiada data disimpan di laman contoh ini.',
+ t1:'Penghantaran Berinsurans',t1s:'Insurans penuh, perlu tandatangan',t2:'Bersijil GIA / IGI',t2s:'Setiap berlian digred',t3:'Ukiran Percuma',t3s:'Sehingga 20 aksara',t4:'Konsultasi Peribadi',t4s:'Melalui WhatsApp, 7 hari',
+ ft1:'Alamat salun contoh: Tingkat 2, Jalan Ampang, Kuala Lumpur. Selasa hingga Ahad, 11 pagi hingga 8 malam.',ft2:'Beli',ft3:'Penjagaan',ft4:'Panduan Saiz Cincin',ft5:'Penjagaan Seumur Hidup',ft6:'Hubungi',ft7:'Ini laman contoh yang direka oleh Midzone Lifestyle. VELORA ialah jenama rekaan. Produk, harga, kadar emas, sijil dan alamat hanya untuk demonstrasi dan bukan tawaran sebenar. Reka bentuk laman oleh <a href="https://midzone.lifestyle" style="text-decoration:underline">Midzone Lifestyle</a>.',
+ wa:'Konsultasi Peribadi',z0:'Panduan Saiz & Logam',z1:'Warna Logam',z2:'Saiz Cincin',z3:'Emas Kuning',z4:'Emas Putih',z4s:'18K · rodium',z5:'Emas Rose',z6:'Emas 18K adalah 75% tulen dan sesuai untuk set berlian. Emas 916 adalah 91.6% tulen, lebih hangat warnanya dan tradisional untuk gelang dan barang warisan. Emas putih disalut rodium untuk kilauan terang; kami salut semula percuma seumur hidup.',z7:'Letakkan cincin anda di skrin dan luncurkan sehingga bulatan emas sepadan dengan tepi dalamnya.',z8:'Saiz anda',z9:'Diameter',z10:'Lilitan',z11:'Untuk ketepatan, padankan kotak di bawah dengan lebar kad bank dahulu.',z12:'Lebar kad bank',z13:'Ukur Saiz di Salun',
+ d0:'Beg Anda',d1:'Jumlah kecil',d2:'Bayar melalui WhatsApp',qa:'Tambah Pantas',empty:'Beg anda kosong.',wempty:'Senarai hajat kosong.',wt:'Senarai Hajat',added:'Ditambah ke beg',rm:'Buang',nores:'Tiada karya dijumpai.'
+}};
+const TEN={qa:'Quick Add',empty:'Your bag is empty.',wempty:'Your wishlist is empty.',wt:'Your Wishlist',added:'Added to bag',rm:'Remove',nores:'No pieces found.'};
+const MZH={y:'黄金',w:'白金',r:'玫瑰金'},MMS={y:'Emas Kuning',w:'Emas Putih',r:'Emas Rose'};
+const PLH={sp:{en:'Search rings, gold, diamonds…',zh:'搜索戒指、黄金、钻石…',ms:'Cari cincin, emas, berlian…'},vmp:{en:'Budget, ring size, style…',zh:'预算、戒围、款式…',ms:'Bajet, saiz cincin, gaya…'}};
+let L='en';try{L=localStorage.getItem('velora-lang')||'en'}catch(e){}
+document.querySelectorAll('[data-t]').forEach(el=>{T.en[el.dataset.t]??=el.innerHTML});
+const t=k=>(T[L]&&T[L][k])||T.en[k]||TEN[k]||k;
+const mn=m=>L==='zh'?MZH[m]:L==='ms'?MMS[m]:MN[m];
+const rm=n=>'RM '+n.toLocaleString('en-MY');
+let state={f:'all',q:'',metal:{}};
+let bag=[],wish=[];try{bag=JSON.parse(localStorage.getItem('velora-bag')||'[]');wish=JSON.parse(localStorage.getItem('velora-wish')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('velora-bag',JSON.stringify(bag));localStorage.setItem('velora-wish',JSON.stringify(wish))}catch(e){}};
+const err="this.classList.add('err')";
+function render(){
+ const g=document.getElementById('grid');const q=state.q.toLowerCase();
+ const list=P.filter(p=>(state.f==='all'||p.cat===state.f)&&(!q||(p.name+' '+p.zh+' '+p.spec+' '+p.cat).toLowerCase().includes(q)));
+ g.innerHTML=list.length?list.map(p=>{const m=state.metal[p.id]||p.metals[0];const nm=L==='zh'?p.zh:p.name;return `<article class="card rv in">
+  <div class="ph m-${m==='w'?'white':m==='r'?'rose':'yellow'}"><img class="hand" src="img/${p.id}-hand.webp" alt="${p.name} worn on hand" loading="lazy" onerror="${err}"><img class="studio" src="img/${p.id}.webp" alt="${p.name} in ${MN[m]}" loading="lazy" onerror="${err}">
+   <button class="heart" data-w="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+   <button class="qa" data-add="${p.id}">${t('qa')} · ${mn(m)}</button></div>
+  <div class="meta"><div><h3>${nm}</h3><p class="spec">${p.spec}</p></div><p class="price">${rm(p.price)}</p></div>
+  <div class="sw">${p.metals.map(x=>`<button class="${x}" data-m="${p.id}:${x}" aria-pressed="${x===m}" aria-label="${MN[x]}" title="${mn(x)}"></button>`).join('')}<span>${mn(m)}</span></div>
+ </article>`}).join(''):`<p class="empty">${t('nores')}</p>`;
+}
+function applyLang(l){L=l;try{localStorage.setItem('velora-lang',l)}catch(e){}
+ document.documentElement.lang=l==='zh'?'zh-Hans':l==='ms'?'ms':'en';
+ document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=t(el.dataset.t)});
+ document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=PLH[el.dataset.tp][l]});
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ render();renderBag();buildSizes();
+}
+// header
+const hdr=document.getElementById('hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.75);addEventListener('scroll',onS,{passive:true});onS();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('img').forEach(i=>{i.addEventListener('error',()=>i.classList.add('err'));if(i.complete&&!i.naturalWidth&&i.src)i.classList.add('err')});
+// filters
+function setF(f){state.f=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));render()}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>{setF(a.dataset.cat);closeAll()}));
+// grid events
+document.getElementById('grid').addEventListener('click',e=>{
+ const s=e.target.closest('[data-m]');if(s){const[id,m]=s.dataset.m.split(':');state.metal[id]=m;render();return}
+ const w=e.target.closest('[data-w]');if(w){const id=w.dataset.w;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();renderBag();return}
+ const a=e.target.closest('[data-add]');if(a){const p=P.find(x=>x.id===a.dataset.add);const m=state.metal[p.id]||p.metals[0];bag.push({id:p.id,m});save();renderBag();toast(t('added'))}
+});
+// drawers
+const scrim=document.getElementById('scrim');let bagMode='bag';
+function open(id){closeAll(true);document.getElementById(id).classList.add('on');scrim.classList.add('on')}
+function closeAll(keep){document.querySelectorAll('.drawer,.search,.mnav').forEach(d=>d.classList.remove('on'));if(!keep)scrim.classList.remove('on')}
+scrim.onclick=()=>closeAll();addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeAll()));
+document.getElementById('openBag').onclick=()=>{bagMode='bag';renderBag();open('bagD')};
+document.getElementById('openWish').onclick=()=>{bagMode='wish';renderBag();open('bagD')};
+document.getElementById('openSize').onclick=()=>open('sizeD');
+document.querySelectorAll('.js-size').forEach(a=>a.onclick=e=>{e.preventDefault();open('sizeD')});
+document.getElementById('openSearch').onclick=()=>{closeAll();document.getElementById('search').classList.add('on');scrim.classList.add('on');setTimeout(()=>document.getElementById('q').focus(),300)};
+document.getElementById('closeSearch').onclick=()=>closeAll();
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render()});
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'){closeAll();document.getElementById('collection').scrollIntoView()}});
+document.getElementById('burger').onclick=()=>document.getElementById('mnav').classList.toggle('on');
+document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>closeAll()));
+function renderBag(){
+ const wn=document.getElementById('wishN'),bn=document.getElementById('bagN');
+ wn.textContent=wish.length;wn.classList.toggle('on',wish.length>0);bn.textContent=bag.length;bn.classList.toggle('on',bag.length>0);
+ const body=document.getElementById('bagBody'),foot=document.getElementById('bagFoot');
+ document.getElementById('bagTitle').innerHTML=bagMode==='wish'?t('wt'):t('d0');
+ const items=bagMode==='wish'?wish.map(id=>({id,m:P.find(p=>p.id===id).metals[0]})):bag;
+ foot.style.display=bagMode==='bag'&&bag.length?'':'none';
+ if(!items.length){body.innerHTML=`<p class="small">${bagMode==='wish'?t('wempty'):t('empty')}</p>`;return}
+ body.innerHTML=items.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="line"><div class="ph m-${it.m==='w'?'white':it.m==='r'?'rose':'yellow'}"><img src="img/${p.id}.webp" alt="" onerror="${err}"></div><div><b>${L==='zh'?p.zh:p.name}</b><span>${mn(it.m)} · ${rm(p.price)}</span></div>${bagMode==='bag'?`<button class="rm" data-rm="${i}">${t('rm')}</button>`:`<button class="rm" data-wadd="${p.id}">+ ${t('d0')}</button>`}</div>`}).join('');
+ const tot=bag.reduce((s,it)=>s+P.find(p=>p.id===it.id).price,0);document.getElementById('bagTot').textContent=rm(tot);
+ const msg='Hi VELORA, I would like to order:\n'+bag.map(it=>{const p=P.find(x=>x.id===it.id);return `- ${p.name} (${MN[it.m]}) ${rm(p.price)}`}).join('\n')+`\nSubtotal: ${rm(tot)}`;
+ document.getElementById('checkout').href='https://wa.me/601137500551?text='+encodeURIComponent(msg);
+}
+document.getElementById('bagBody').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){bag.splice(+r.dataset.rm,1);save();renderBag()}const w=e.target.closest('[data-wadd]');if(w){const p=P.find(x=>x.id===w.dataset.wadd);bag.push({id:p.id,m:p.metals[0]});save();renderBag();toast(t('added'))}});
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)}
+// size guide
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
+const SZ=[['4','H',14.9],['4.5','I',15.3],['5','J½',15.7],['5.5','K½',16.1],['6','L½',16.5],['6.5','M½',16.9],['7','N½',17.3],['7.5','O½',17.7],['8','P½',18.1],['8.5','Q½',18.5],['9','R½',19.0],['9.5','S½',19.4],['10','T½',19.8]];
+let pxmm=324/85.6;try{const c=+localStorage.getItem('velora-cal');if(c)pxmm=c/85.6}catch(e){}
+function buildSizes(){const i=+document.getElementById('szr').value;
+ document.getElementById('sztb').innerHTML=SZ.map((s,j)=>`<tr class="${j===i?'hit':''}"><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]} mm</td><td>${(s[2]*Math.PI).toFixed(1)} mm</td></tr>`).join('');
+ const d=SZ[i][2]*pxmm;const r=document.getElementById('ringc');r.style.width=r.style.height=d+'px';
+ document.getElementById('szout').textContent='US '+SZ[i][0]+' · '+SZ[i][1];
+ document.getElementById('cref').style.width=(85.6*pxmm)+'px';}
+document.getElementById('szr').oninput=buildSizes;
+const calr=document.getElementById('calr');calr.value=Math.round(pxmm*85.6);calr.oninput=()=>{pxmm=calr.value/85.6;try{localStorage.setItem('velora-cal',calr.value)}catch(e){}buildSizes()};
+// form
+document.getElementById('vform').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+ const msg=`Hi VELORA, I'd like to book a private viewing.\nName: ${v('vn')}\nPhone: ${v('vp')}\nDate: ${v('vd')}\nInterested in: ${v('vt')}\nNotes: ${v('vm')||'-'}`;
+ window.open('https://wa.me/601137500551?text='+encodeURIComponent(msg),'_blank','noopener')});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>applyLang(b.dataset.l));
+applyLang(L);
+</script>
+</body>
+</html>

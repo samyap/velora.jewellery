@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/[?&]d=/.test(location.search))document.documentElement.classList.add("mz-wait")</script><style>.mz-wait body{opacity:0}body{padding-top:var(--mzbar,0px)!important}header{top:calc(33px + var(--mzbar,0px))!important}header.solid{top:var(--mzbar,0px)!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VELORA Fine Jewellery · Crafted for Forever (Sample)</title>
 <meta name="description" content="Sample fine jewellery website by Midzone Lifestyle: diamond rings, 916 gold, necklaces and bespoke pieces in Kuala Lumpur.">
@@ -472,7 +473,7 @@ function render(){
 }
 function applyLang(l){L=l;try{localStorage.setItem('velora-lang',l)}catch(e){}
  document.documentElement.lang=l==='zh'?'zh-Hans':l==='ms'?'ms':'en';
- document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=t(el.dataset.t)});
+ document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=window.__mzSwap?window.__mzSwap(t(el.dataset.t)):t(el.dataset.t)});
  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=PLH[el.dataset.tp][l]});
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  render();renderBag();buildSizes();
@@ -542,5 +543,18 @@ document.getElementById('vform').addEventListener('submit',e=>{e.preventDefault(
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>applyLang(b.dataset.l));
 applyLang(L);
 </script>
+<script>
+/* Midzone demo personaliser settings: open with ?d=<demo code> to show one prospect's details (see personalize.js) */
+window.MZ_DEMO = {
+  api: ["https://go.midzone.lifestyle/api/public/demo", "https://midzone-backoffice.pages.dev/api/public/demo"],
+  brands: ["VELORA"],
+  logoText: "header .mark",
+  bgPhotos: ".hero .bg",
+  barFixed: true,
+  langButtons: '.lang button[data-l="{l}"]',
+  onReady: function (D, swap) { window.__mzSwap = swap; }
+};
+</script>
+<script src="personalize.js?v=1"></script>
 </body>
 </html>
